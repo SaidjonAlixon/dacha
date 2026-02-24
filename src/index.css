@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 210 29% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 210 29% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 29% 24%;
+    --primary: 207 55% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 100% 71%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 210 15% 45%;
+    --accent: 174 56% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 174 56% 55%;
+    --radius: 0.75rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 210 29% 24%;
+    --sidebar-primary: 207 55% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 210 20% 96%;
+    --sidebar-accent-foreground: 210 29% 24%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 174 56% 55%;
+  }
+
+  .dark {
+    /* Rich deep ocean dark mode */
+    --background: 215 50% 6%;
+    --foreground: 210 20% 98%;
+    --card: 215 45% 10%;
+    --card-foreground: 210 20% 98%;
+    --popover: 215 45% 10%;
+    --popover-foreground: 210 20% 98%;
+    /* Primary is Mint for contrast */
+    --primary: 176 56% 55%;
+    --primary-foreground: 215 50% 6%;
+    /* Secondary is Coral */
+    --secondary: 0 100% 71%;
+    --secondary-foreground: 0 0% 100%;
+    /* Muted colors */
+    --muted: 215 35% 15%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 174 56% 45%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 50.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 40% 20%;
+    --input: 215 40% 20%;
+    --ring: 176 56% 55%;
+    --sidebar-background: 215 50% 6%;
+    --sidebar-foreground: 210 20% 98%;
+    --sidebar-primary: 176 56% 55%;
+    --sidebar-primary-foreground: 215 50% 6%;
+    --sidebar-accent: 215 35% 15%;
+    --sidebar-accent-foreground: 210 20% 98%;
+    --sidebar-border: 215 40% 20%;
+    --sidebar-ring: 176 56% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-montserrat font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(10, 25, 41, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .neumorph {
+    @apply bg-card shadow-neumorph rounded-2xl;
+  }
+
+  .neumorph-dark {
+    @apply bg-card shadow-neumorph-dark rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-hero;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scrollbar-custom {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.mint.DEFAULT') theme('colors.warm.dark');
+  }
+
+  .scrollbar-custom::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-track {
+    @apply bg-warm-dark rounded-full;
+  }
+
+  .scrollbar-custom::-webkit-scrollbar-thumb {
+    @apply bg-mint rounded-full;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .card-hover:hover {
+    @apply scale-105 shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply bg-ocean text-white px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .btn-primary:hover {
+    @apply bg-ocean-light shadow-lg;
+  }
+
+  .btn-coral {
+    @apply bg-coral text-white px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .btn-coral:hover {
+    @apply bg-coral-dark shadow-lg;
+  }
+
+  .btn-mint {
+    @apply bg-mint text-white px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .btn-mint:hover {
+    @apply bg-mint-dark shadow-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-ocean text-ocean px-6 py-3 rounded-xl font-medium transition-all duration-300;
+  }
+
+  .btn-outline:hover {
+    @apply bg-ocean text-white;
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-24;
+  }
+
+  .container-custom {
+    @apply w-full mx-auto;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, #f5f5f5 25%, #ffffff 50%, #f5f5f5 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  .input-focus {
+    @apply focus:outline-none focus:ring-2 focus:ring-mint/50 focus:border-mint transition-all duration-300;
+  }
+
+  .sticky-header {
+    @apply sticky top-0 z-50 transition-all duration-300;
+  }
+
+  .sticky-header.scrolled {
+    @apply glass shadow-glass;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animate-delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .aspect-4-3 {
+    aspect-ratio: 4 / 3;
+  }
+
+  .aspect-16-9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .aspect-3-2 {
+    aspect-ratio: 3 / 2;
+  }
+}
